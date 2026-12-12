@@ -1,0 +1,1966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Dream Coaching Center · Academy Portal</title>
+
+  <!-- Google Fonts & FontAwesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600&family=Poppins:wght@300;400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #0d1f36;
+      --ink-2: #1c3a5e;
+      --primary-gradient: linear-gradient(155deg, var(--ink) 0%, var(--ink-2) 55%, #24507e 100%);
+      --accent-blue: #3a6ea5;
+      --accent-blue-deep: #2b5686;
+      --accent-gold: #c9932f;
+      --accent-gold-light: #e8b556;
+      --accent-teal: #2f7d6b;
+      --soft-bg: #eef2f8;
+      --paper: #fbfaf7;
+      --card-shadow: 0 16px 40px rgba(9, 25, 46, 0.14);
+      --border-radius-lg: 24px;
+      --border-radius-sm: 14px;
+      --font-display: 'Fraunces', 'Poppins', serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(160deg, #eef1f7 0%, #d8e0ec 55%, #c9d5e6 100%);
+      background-attachment: fixed;
+    }
+
+    /* full-window container: now truly fills the entire viewport, no gaps */
+    .full-wrapper {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      align-items: stretch;
+      justify-content: stretch;
+      padding: 0;
+      margin: 0;
+    }
+
+    /* MAIN CARD – now occupies the full window on every screen size */
+    .main-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 0;
+      box-shadow: none;
+      width: 100%;
+      max-width: 100%;
+      min-height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .main-card:hover {
+      box-shadow: none;
+    }
+
+    /* ===== HEADER ===== */
+    .academy-header {
+      background: var(--primary-gradient);
+      color: white;
+      padding: 18px 16px 12px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .academy-header::before {
+      content: '';
+      position: absolute;
+      top: -60%;
+      left: -40%;
+      width: 180%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 40%, rgba(255,255,255,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* chalk-dust signature texture — a nod to the classroom, not a generic gradient blob */
+    .academy-header::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(255,255,255,0.5) 0.5px, transparent 0.5px),
+        radial-gradient(rgba(255,255,255,0.28) 0.5px, transparent 0.5px);
+      background-size: 26px 26px, 18px 18px;
+      background-position: 0 0, 9px 9px;
+      opacity: 0.10;
+      pointer-events: none;
+    }
+
+    .header-bottom-rule {
+      position: absolute;
+      left: 0; right: 0; bottom: -1px;
+      height: 6px;
+      background: repeating-linear-gradient(90deg, var(--accent-gold) 0 14px, transparent 14px 28px);
+      opacity: 0.55;
+    }
+
+    .header-deco-left {
+      position: absolute;
+      top: 8px;
+      left: 14px;
+      font-size: 1.4rem;
+      opacity: 0.2;
+      color: #facc15;
+      pointer-events: none;
+      animation: floatIcon 4s ease-in-out infinite alternate;
+    }
+    .header-deco-right {
+      position: absolute;
+      top: 6px;
+      right: 14px;
+      font-size: 1.6rem;
+      opacity: 0.2;
+      color: #facc15;
+      pointer-events: none;
+      animation: lampGlow 3.5s ease-in-out infinite alternate;
+    }
+    .header-deco-left-2 {
+      position: absolute;
+      bottom: 8px;
+      left: 20px;
+      font-size: 1rem;
+      opacity: 0.15;
+      color: #93c5fd;
+      pointer-events: none;
+    }
+    .header-deco-right-2 {
+      position: absolute;
+      bottom: 8px;
+      right: 20px;
+      font-size: 1rem;
+      opacity: 0.15;
+      color: #93c5fd;
+      pointer-events: none;
+    }
+
+    @keyframes floatIcon {
+      0% { transform: translateY(0) rotate(-5deg); opacity: 0.2; }
+      100% { transform: translateY(-6px) rotate(5deg); opacity: 0.4; }
+    }
+    @keyframes lampGlow {
+      0% { opacity: 0.15; transform: scale(0.95) rotate(-5deg); }
+      100% { opacity: 0.35; transform: scale(1.1) rotate(5deg); }
+    }
+
+    .badge-icon {
+      width: 52px;
+      height: 52px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(232, 181, 86, 0.55);
+      color: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin: 0 auto 4px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15), 0 0 0 4px rgba(232, 181, 86, 0.08);
+      transition: 0.3s;
+    }
+
+    .badge-icon:hover {
+      transform: scale(1.05);
+      background: rgba(255,255,255,0.2);
+    }
+
+    .academy-header h6 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      font-size: 1.25rem;
+      margin-bottom: 0;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .academy-header small {
+      font-weight: 300;
+      opacity: 0.85;
+      font-size: 0.7rem;
+      letter-spacing: 0.6px;
+    }
+
+    /* ===== TOP NAV ===== */
+    .top-navbar {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      position: relative;
+      z-index: 2;
+      flex-wrap: wrap;
+    }
+
+    .nav-anchor {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 500;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      padding: 4px 14px;
+      border-radius: 30px;
+      letter-spacing: 0.3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-anchor i {
+      font-size: 0.8rem;
+    }
+
+    .nav-anchor:hover {
+      color: #ffffff;
+      background: rgba(255,255,255,0.12);
+      transform: translateY(-1px);
+    }
+
+    .nav-anchor.active-nav {
+      color: #ffffff;
+      background: rgba(255,255,255,0.18);
+      font-weight: 600;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    }
+
+    /* ===== POETRY ===== */
+    .poetry-box {
+      background: linear-gradient(135deg, #fef9e7, #fdf2d0);
+      border-left: 4px solid var(--accent-gold);
+      border-radius: var(--border-radius-sm);
+      padding: 12px 16px;
+      color: #78350f;
+      box-shadow: 0 2px 12px rgba(245, 158, 11, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .poetry-box::after {
+      content: '✦';
+      position: absolute;
+      bottom: 4px;
+      right: 12px;
+      font-size: 0.8rem;
+      opacity: 0.15;
+      color: #b45309;
+    }
+
+    .urdu-text {
+      font-family: 'Noto Naskh Arabic', 'Poppins', serif;
+      font-size: 14px;
+      line-height: 1.9;
+      direction: rtl;
+      font-weight: 500;
+    }
+
+    /* ===== PORTAL CHOICE ===== */
+    .btn-portal-choice {
+      border: 2px solid #e2e8f0;
+      border-radius: var(--border-radius-sm);
+      padding: 14px 18px;
+      background: #ffffff;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      font-size: 14px;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-portal-choice::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(37,99,235,0.03), rgba(37,99,235,0.01));
+      opacity: 0;
+      transition: 0.3s;
+    }
+
+    .btn-portal-choice i {
+      font-size: 1.3rem;
+    }
+
+    .btn-portal-choice:hover {
+      border-color: var(--accent-blue);
+      background: #f8faff;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.12);
+      color: var(--accent-blue);
+    }
+
+    .btn-portal-choice:hover::before {
+      opacity: 1;
+    }
+
+    .btn-portal-choice:active {
+      transform: translateY(0);
+    }
+
+    /* ===== TABS ===== */
+    .nav-pills .nav-link {
+      color: #475569;
+      font-weight: 600;
+      font-size: 12px;
+      border-radius: 30px;
+      padding: 7px 14px;
+      transition: all 0.25s;
+    }
+
+    .nav-pills .nav-link i {
+      font-size: 0.9rem;
+    }
+
+    .nav-pills .nav-link.active {
+      background: #0f293f;
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(15, 41, 63, 0.25);
+    }
+
+    .nav-pills .nav-link:not(.active):hover {
+      background: #eef3f9;
+      transform: translateY(-1px);
+    }
+
+    /* ===== SUB TABS ===== */
+    .sub-tabs .nav-link {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 5px 12px;
+      background: #f1f5f9;
+      color: #475569;
+      border-radius: 30px;
+      transition: 0.25s;
+      border: 1px solid transparent;
+    }
+
+    .sub-tabs .nav-link.active {
+      background: var(--accent-blue);
+      color: white;
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.25);
+    }
+
+    .sub-tabs .nav-link:not(.active):hover {
+      background: #e2eaf5;
+      border-color: #cbd5e1;
+    }
+
+    /* ===== FORMS ===== */
+    .form-control, .form-select {
+      border-radius: var(--border-radius-sm);
+      padding: 9px 14px;
+      font-size: 12px;
+      border: 1.5px solid #e2e8f0;
+      background: #fafcff;
+      transition: 0.25s;
+    }
+
+    .form-control:focus, .form-select:focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.10);
+      background: #ffffff;
+    }
+
+    .form-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #1e3a5f;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn-custom {
+      background: #0f293f;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 9px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 16px rgba(15, 41, 63, 0.18);
+    }
+
+    .btn-custom:hover {
+      background: #1a3a56;
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(15, 41, 63, 0.28);
+    }
+
+    .btn-custom:active {
+      transform: translateY(0);
+    }
+
+    .btn-outline-secondary {
+      border-radius: 30px;
+      font-weight: 500;
+      transition: 0.25s;
+    }
+
+    .btn-outline-secondary:hover {
+      transform: translateY(-1px);
+    }
+
+    /* ===== REPORT CARD ===== */
+    .report-card {
+      background: #ffffff;
+      border-radius: var(--border-radius-sm);
+      border: 1px solid #eef3f9;
+      padding: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+    }
+
+    /* ===== SUBJECT ROWS ===== */
+    .subject-row {
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 6px 10px;
+      border: 1px solid #e9eef3;
+      margin-bottom: 6px;
+      transition: 0.2s;
+    }
+
+    .subject-row:hover {
+      border-color: var(--accent-blue);
+      background: #f1f7fe;
+      transform: translateX(2px);
+    }
+
+    /* ===== COURSE CARDS ===== */
+    .course-card {
+      border: 1px solid #e9eef3;
+      border-left: 3px solid var(--accent-gold-light);
+      border-radius: var(--border-radius-sm);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #ffffff;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+
+    .course-card:hover {
+      border-color: var(--accent-blue);
+      border-left-color: var(--accent-gold);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(37, 99, 235, 0.08);
+    }
+
+    .course-card .badge {
+      font-weight: 600;
+    }
+
+    .history-card {
+      background: #f9fcff;
+      border-radius: var(--border-radius-sm);
+      border: 1px solid #e9eef3;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      transition: 0.25s;
+    }
+
+    .history-card:hover {
+      background: #f2f8ff;
+      border-color: #b8cbdf;
+      transform: translateX(3px);
+    }
+
+    /* ===== MANAGE-TAB RECORD ROWS (with delete) ===== */
+    .record-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f9fcff;
+      border: 1px solid #e9eef3;
+      border-radius: 10px;
+      padding: 7px 10px;
+      margin-bottom: 6px;
+      font-size: 10.5px;
+      transition: 0.2s;
+    }
+
+    .record-row:hover {
+      border-color: #cbd8e8;
+      background: #f3f8fd;
+    }
+
+    .btn-delete-record {
+      border: none;
+      background: rgba(220, 53, 69, 0.08);
+      color: #dc3545;
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      transition: 0.2s;
+    }
+
+    .btn-delete-record:hover {
+      background: #dc3545;
+      color: #ffffff;
+      transform: scale(1.08);
+    }
+
+    .manage-test-card {
+      background: #f9fcff;
+      border-radius: var(--border-radius-sm);
+      border: 1px solid #e9eef3;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    .empty-note {
+      font-size: 10.5px;
+      color: #94a3b8;
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    .about-card {
+      background: #ffffff;
+      border-radius: var(--border-radius-sm);
+      border: 1px solid #eef3f9;
+      padding: 14px;
+      margin-bottom: 10px;
+      transition: 0.25s;
+    }
+
+    .about-card:hover {
+      border-color: #cbd5e1;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.02);
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 20px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #b8cbdf;
+      border-radius: 20px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a9c2;
+    }
+
+    /* ===== RESPONSIVE: FULL WINDOW ADAPTATION (card always fills window) ===== */
+    @media (max-width: 576px) {
+      .academy-header {
+        padding: 14px 12px 10px;
+      }
+      .academy-header h6 {
+        font-size: 1rem;
+      }
+      .top-navbar {
+        gap: 6px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .nav-anchor {
+        font-size: 9.5px;
+        padding: 3px 10px;
+      }
+      .nav-anchor i {
+        font-size: 0.7rem;
+      }
+      .btn-portal-choice {
+        font-size: 13px;
+        padding: 12px 14px;
+        gap: 10px;
+      }
+      .btn-portal-choice i {
+        font-size: 1.1rem;
+      }
+      .header-deco-left, .header-deco-right {
+        font-size: 1rem;
+      }
+      .header-deco-left-2, .header-deco-right-2 {
+        display: none;
+      }
+      .urdu-text {
+        font-size: 12.5px;
+      }
+      .poetry-box {
+        padding: 10px 12px;
+      }
+      .form-control, .form-select {
+        font-size: 11px;
+        padding: 7px 10px;
+      }
+      .form-label {
+        font-size: 9.5px;
+      }
+      .sub-tabs .nav-link {
+        font-size: 9px;
+        padding: 4px 8px;
+      }
+      .nav-pills .nav-link {
+        font-size: 10.5px;
+        padding: 5px 10px;
+      }
+      .report-card {
+        padding: 12px;
+      }
+      .course-card {
+        padding: 10px 12px;
+      }
+      .history-card {
+        padding: 10px;
+      }
+      .badge-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 18px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .top-navbar {
+        gap: 4px;
+      }
+      .nav-anchor {
+        font-size: 8.5px;
+        padding: 2px 7px;
+      }
+      .btn-portal-choice {
+        font-size: 12px;
+        padding: 10px 10px;
+        gap: 8px;
+      }
+      .btn-portal-choice i {
+        font-size: 1rem;
+      }
+      .urdu-text {
+        font-size: 11px;
+      }
+      .academy-header h6 {
+        font-size: 0.9rem;
+      }
+      .p-3 {
+        padding: 0.75rem !important;
+      }
+    }
+
+    h6, #cardName, .btn-portal-choice span {
+      font-family: var(--font-display);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.4s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tab-pane {
+      animation: fadeIn 0.3s ease;
+    }
+
+    /* ===== PROFESSIONAL SCALING: TABLET ===== */
+    @media (min-width: 768px) {
+      .academy-header {
+        padding: 34px 40px 24px !important;
+      }
+      .badge-icon {
+        width: 72px !important;
+        height: 72px !important;
+        font-size: 30px !important;
+        margin-bottom: 10px !important;
+      }
+      .academy-header h6 {
+        font-size: 1.9rem !important;
+      }
+      .academy-header small {
+        font-size: 14px !important;
+      }
+      .top-navbar {
+        gap: 28px !important;
+        margin-top: 18px !important;
+        padding-top: 16px !important;
+      }
+      .nav-anchor {
+        font-size: 14.5px !important;
+        padding: 8px 22px !important;
+      }
+      .nav-anchor i {
+        font-size: 1rem !important;
+      }
+      .p-3 {
+        padding: 2.5rem 3rem !important;
+      }
+      .urdu-text {
+        font-size: 19px !important;
+        line-height: 2.1 !important;
+      }
+      .poetry-box {
+        padding: 22px 30px !important;
+      }
+      .poetry-box small {
+        font-size: 13px !important;
+      }
+      #welcomeScreen .text-muted {
+        font-size: 14px !important;
+      }
+      .btn-portal-choice {
+        font-size: 18px !important;
+        padding: 24px 32px !important;
+        gap: 20px !important;
+      }
+      .btn-portal-choice i {
+        font-size: 1.9rem !important;
+      }
+      .btn-portal-choice small {
+        font-size: 13px !important;
+      }
+      h6.fw-bold.mb-0.text-primary {
+        font-size: 18px !important;
+      }
+      .btn-outline-secondary.btn-sm {
+        font-size: 13px !important;
+        padding: 6px 18px !important;
+      }
+      .about-card {
+        padding: 22px !important;
+      }
+      .about-card h6 {
+        font-size: 17px !important;
+      }
+      .about-card p, .about-card ul, .about-card li, .about-card span {
+        font-size: 14.5px !important;
+      }
+      .about-card small {
+        font-size: 12.5px !important;
+      }
+      .about-card strong {
+        font-size: 15px !important;
+      }
+      #aboutPage > div {
+        font-size: 14.5px !important;
+      }
+      .course-card {
+        padding: 24px 28px !important;
+      }
+      .course-card h6 {
+        font-size: 17px !important;
+      }
+      .course-card p {
+        font-size: 14px !important;
+      }
+      .course-card div {
+        font-size: 13px !important;
+      }
+      .course-card .badge {
+        font-size: 12px !important;
+        padding: 6px 14px !important;
+      }
+      .nav-pills .nav-link {
+        font-size: 15px !important;
+        padding: 12px 22px !important;
+      }
+      .nav-pills .nav-link i {
+        font-size: 1.1rem !important;
+      }
+      .sub-tabs .nav-link {
+        font-size: 12.5px !important;
+        padding: 8px 16px !important;
+      }
+      .form-label {
+        font-size: 12px !important;
+      }
+      .form-control, .form-select {
+        font-size: 14.5px !important;
+        padding: 12px 16px !important;
+      }
+      .btn-custom {
+        font-size: 14.5px !important;
+        padding: 13px 20px !important;
+      }
+      .report-card {
+        padding: 26px !important;
+      }
+      #cardName {
+        font-size: 19px !important;
+      }
+      .report-card .text-muted {
+        font-size: 13px !important;
+      }
+      .history-card {
+        padding: 18px 20px !important;
+      }
+      .history-card strong {
+        font-size: 14px !important;
+      }
+      .history-card table {
+        font-size: 13px !important;
+      }
+      #parentDashboard .fw-bold, #teacherDashboard .fw-bold {
+        font-size: 14px !important;
+      }
+    }
+
+    /* ===== PROFESSIONAL SCALING: DESKTOP ===== */
+    @media (min-width: 1200px) {
+      .main-card {
+        max-width: 1100px !important;
+        margin: 2.5rem auto !important;
+        min-height: calc(100vh - 5rem) !important;
+        border-radius: 28px !important;
+        box-shadow: var(--card-shadow), 0 0 0 1px rgba(255,255,255,0.5) !important;
+      }
+      .full-wrapper {
+        align-items: flex-start !important;
+      }
+      .academy-header h6 {
+        font-size: 2.2rem !important;
+      }
+      .academy-header small {
+        font-size: 15px !important;
+      }
+      .badge-icon {
+        width: 80px !important;
+        height: 80px !important;
+        font-size: 34px !important;
+      }
+      .p-3 {
+        padding: 3.5rem 4.5rem !important;
+      }
+      .urdu-text {
+        font-size: 21px !important;
+      }
+      #welcomeScreen, #aboutPage, #coursesPage, #portalContainer {
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      .btn-portal-choice {
+        font-size: 19px !important;
+        padding: 26px 34px !important;
+      }
+      .course-card {
+        padding: 28px 32px !important;
+      }
+      .about-card {
+        padding: 26px !important;
+      }
+      .report-card {
+        padding: 30px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="full-wrapper">
+  <div class="main-card">
+    <!-- ===== HEADER ===== -->
+    <div class="academy-header">
+      <div class="header-deco-left"><i class="fa-solid fa-book-open"></i></div>
+      <div class="header-deco-right"><i class="fa-solid fa-lamp"></i></div>
+      <div class="header-deco-left-2"><i class="fa-regular fa-star"></i></div>
+      <div class="header-deco-right-2"><i class="fa-regular fa-star"></i></div>
+
+      <div class="badge-icon">
+        <i class="fa-solid fa-graduation-cap"></i>
+      </div>
+      <h6 class="fw-bold mb-0">Dream Coaching Center</h6>
+      <small class="opacity-75" style="font-size: 10.5px;">Student &amp; Parent Portal</small>
+
+      <!-- Top Navigation -->
+      <div class="top-navbar">
+        <a class="nav-anchor active-nav" id="navHome"><i class="fa-solid fa-house"></i> Home</a>
+        <a class="nav-anchor" id="navAbout"><i class="fa-solid fa-circle-info"></i> About</a>
+        <a class="nav-anchor" id="navCourses"><i class="fa-solid fa-book-open"></i> Courses</a>
+      </div>
+      <div class="header-bottom-rule"></div>
+    </div>
+
+    <div class="p-3">
+      <!-- ===== HOME ===== -->
+      <div id="welcomeScreen" class="fade-in">
+        <div class="text-center mb-2">
+          <small class="text-muted" style="font-size: 11px; letter-spacing: 0.6px;">Select your role to proceed</small>
+
+          <div class="poetry-box my-3">
+            <p class="mb-0 fw-semibold urdu-text">تندیِ بادِ مخالف سے نہ گھبرا، اے عقاب!<br>یہ تو چلتی ہے تجھے اونچا اڑانے کے لیے</p>
+            <small class="text-muted d-block mt-1" style="font-size: 10px;">— علامہ اقبال</small>
+          </div>
+        </div>
+
+        <div class="d-grid gap-3 mb-1">
+          <button class="btn btn-portal-choice" id="btnSelectTeacher">
+            <i class="fa-solid fa-user-shield text-primary"></i>
+            <span>Teacher Portal</span>
+            <small class="text-muted ms-auto" style="font-size: 10px; font-weight: 400;"><i class="fa-solid fa-arrow-right"></i></small>
+          </button>
+          <button class="btn btn-portal-choice" id="btnSelectParent">
+            <i class="fa-solid fa-users text-success"></i>
+            <span>Parent Portal</span>
+            <small class="text-muted ms-auto" style="font-size: 10px; font-weight: 400;"><i class="fa-solid fa-arrow-right"></i></small>
+          </button>
+        </div>
+      </div>
+
+      <!-- ===== ABOUT ===== -->
+      <div id="aboutPage" class="d-none fade-in">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h6 class="fw-bold mb-0 text-primary" style="font-size: 13px;"><i class="fa-solid fa-circle-info me-1"></i> About Our Academy</h6>
+          <button class="btn btn-outline-secondary btn-sm rounded-pill px-3 py-0 btnBackHome" style="font-size: 10px;">
+            <i class="fa-solid fa-arrow-left me-1"></i> Back
+          </button>
+        </div>
+
+        <div style="font-size: 11px;" class="text-secondary">
+          <div class="about-card bg-light border-0">
+            <h6 class="fw-bold text-dark mb-1" style="font-size: 12px;">🌟 Dream Coaching Center</h6>
+            <p class="mb-0">Empowering students through modern education, conceptual learning, and comprehensive skill development for a brighter future.</p>
+          </div>
+
+          <div class="row g-2 mb-2">
+            <div class="col-6">
+              <div class="about-card">
+                <small class="text-muted d-block" style="font-size: 9.5px;">Academy Owner</small>
+                <strong class="text-dark d-block" style="font-size: 11px;">Mohsin Ahmed</strong>
+                <small class="text-primary"> Founder</small>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="about-card">
+                <small class="text-muted d-block" style="font-size: 9.5px;">Contact Email</small>
+                <strong class="text-dark d-block text-truncate" style="font-size: 10.5px;">dreamcoaching13@gmail.com</strong>
+                <small class="text-success">Official Support</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-card">
+            <small class="text-muted d-block mb-1" style="font-size: 10px;"><i class="fa-solid fa-users-gear me-1"></i> Expert Teachers Team</small>
+            <ul class="mb-0 ps-3" style="font-size: 10.5px;">
+              <li><strong>Sir Mohsin Ahmed:</strong> Web &amp; IT Specialist</li>
+              <li><strong>Ma'am Jaweria Tariq:</strong> Biology &amp; Chemistry Specialist </li>
+              <li><strong>Sir Nasir Safeer:</strong> Physics &amp; Mathematics</li>
+            </ul>
+          </div>
+
+          <div class="about-card">
+            <small class="text-muted d-block" style="font-size: 10px;"><i class="fa-solid fa-location-dot text-danger me-1"></i> Academy Location</small>
+            <span class="text-dark fw-medium" style="font-size: 10.5px;">Street 6A Dhok Haji Abdul Hamid Nain Sukh Bhara kahu</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== COURSES ===== -->
+      <div id="coursesPage" class="d-none fade-in">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h6 class="fw-bold mb-0 text-primary" style="font-size: 13px;"><i class="fa-solid fa-book-open me-1"></i> Offered Courses</h6>
+          <button class="btn btn-outline-secondary btn-sm rounded-pill px-3 py-0 btnBackHome" style="font-size: 10px;">
+            <i class="fa-solid fa-arrow-left me-1"></i> Back
+          </button>
+        </div>
+
+        <div style="max-height: 320px; overflow-y: auto; padding-right: 4px;">
+          <div class="course-card">
+            <div class="d-flex justify-content-between align-items-center">
+              <h6 class="fw-bold text-dark mb-1" style="font-size: 12px;"><i class="fa-solid fa-code text-primary me-1"></i> Web Development</h6>
+              <span class="badge bg-primary py-1 px-2" style="font-size: 9px;">Popular</span>
+            </div>
+            <p class="text-muted mb-1" style="font-size: 10.5px;">Learn modern frontend and backend web development skills.</p>
+            <div style="font-size: 9.5px;" class="text-secondary fw-medium">
+              <i class="fa-solid fa-check text-success me-1"></i> HTML5, CSS3, JavaScript, Bootstrap , Php &amp; Databases
+            </div>
+          </div>
+
+          <div class="course-card">
+            <div class="d-flex justify-content-between align-items-center">
+              <h6 class="fw-bold text-dark mb-1" style="font-size: 12px;"><i class="fa-solid fa-desktop text-success me-1"></i> Basic Computer Course</h6>
+              <span class="badge bg-success py-1 px-2" style="font-size: 9px;">Beginner</span>
+            </div>
+            <p class="text-muted mb-1" style="font-size: 10.5px;">Essential computer literacy and office automation tools.</p>
+            <div style="font-size: 9.5px;" class="text-secondary fw-medium">
+              <i class="fa-solid fa-check text-success me-1"></i> MS Office (Word, Excel, PPT), Internet &amp; Typing
+            </div>
+          </div>
+
+          <div class="course-card">
+            <div class="d-flex justify-content-between align-items-center">
+              <h6 class="fw-bold text-dark mb-1" style="font-size: 12px;"><i class="fa-solid fa-comments text-warning me-1"></i> Soft Skills</h6>
+              <span class="badge bg-warning text-dark py-1 px-2" style="font-size: 9px;">Essential</span>
+            </div>
+            <p class="text-muted mb-1" style="font-size: 10.5px;">Personality grooming and effective communication skills.</p>
+            <div style="font-size: 9.5px;" class="text-secondary fw-medium">
+              <i class="fa-solid fa-check text-success me-1"></i> Communication, Public Speaking &amp; Interview Prep
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== PORTAL CONTAINER ===== -->
+      <div id="portalContainer" class="d-none fade-in">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <button class="btn btn-outline-secondary btn-sm rounded-pill px-3 py-0 btnBackHome" style="font-size: 10px;">
+            <i class="fa-solid fa-arrow-left me-1"></i> Home
+          </button>
+          <span class="badge bg-light text-dark border px-3 py-1" style="font-size: 10px; border-radius: 30px;" id="activePortalBadge">Portal</span>
+        </div>
+
+        <!-- Role Tabs -->
+        <ul class="nav nav-pills nav-justified mb-2 bg-light p-1 rounded-4" role="tablist" style="background: #f0f5fc !important;">
+          <li class="nav-item">
+            <button class="nav-link active" id="teacher-tab" data-bs-toggle="pill" data-bs-target="#teacher-section">
+              <i class="fa-solid fa-user-gear me-1"></i> Teacher
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" id="parent-tab" data-bs-toggle="pill" data-bs-target="#parent-section">
+              <i class="fa-solid fa-users me-1"></i> Parent
+            </button>
+          </li>
+        </ul>
+
+        <div class="tab-content">
+          <!-- TEACHER SECTION -->
+          <div class="tab-pane fade show active" id="teacher-section">
+            <div id="teacherLoginForm">
+              <div class="mb-2">
+                <label class="form-label">Username</label>
+                <input type="text" id="teacherUser" class="form-control" placeholder="admin">
+              </div>
+              <div class="mb-2">
+                <label class="form-label">Password</label>
+                <input type="password" id="teacherPass" class="form-control" placeholder="1234">
+              </div>
+              <button class="btn btn-custom w-100 mt-1" id="teacherLoginBtn">Login</button>
+            </div>
+
+            <!-- Teacher Dashboard -->
+            <div id="teacherDashboard" class="d-none">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="fw-bold text-success" style="font-size: 11px;"><i class="fa-solid fa-circle-check me-1"></i> Teacher Mode</span>
+                <button class="btn btn-sm btn-link text-danger p-0 text-decoration-none" style="font-size: 10.5px;" id="teacherLogoutBtn">Logout</button>
+              </div>
+
+              <ul class="nav nav-pills sub-tabs nav-justified mb-2" role="tablist">
+                <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#sub-add-student">Add</button></li>
+                <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#sub-edit-student">Manage</button></li>
+                <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#sub-attendance">Attendance</button></li>
+                <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#sub-marks">Marks</button></li>
+                <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#sub-fees">Fees</button></li>
+              </ul>
+
+              <div class="tab-content">
+                <!-- Add Student -->
+                <div class="tab-pane fade show active" id="sub-add-student">
+                  <form id="addStudentForm">
+                    <div class="row g-1 mb-1">
+                      <div class="col-6"><label class="form-label">Student ID</label><input type="text" id="addRollNo" class="form-control" placeholder="101" required></div>
+                      <div class="col-6"><label class="form-label">Class</label><input type="text" id="addClass" class="form-control" placeholder="e.g. 9th" required></div>
+                    </div>
+                    <div class="row g-1 mb-1">
+                      <div class="col-6"><label class="form-label">Student Name</label><input type="text" id="addName" class="form-control" placeholder="Full Name" required></div>
+                      <div class="col-6"><label class="form-label">Father Name</label><input type="text" id="addFatherName" class="form-control" placeholder="Father Name" required></div>
+                    </div>
+                    <div class="row g-1 mb-2">
+                      <div class="col-6"><label class="form-label">School Name</label><input type="text" id="addSchool" class="form-control" placeholder="School Name" required></div>
+                      <div class="col-6"><label class="form-label">Passcode</label><input type="text" id="addPasscode" class="form-control" placeholder="Parent key" required></div>
+                    </div>
+                    <button type="submit" class="btn btn-custom w-100" id="btnSaveStudent">Register Student</button>
+                  </form>
+                </div>
+
+                <!-- Manage Student -->
+                <div class="tab-pane fade" id="sub-edit-student">
+                  <div class="input-group mb-2">
+                    <input type="text" id="searchRollNo" class="form-control" placeholder="Enter Roll No to Search">
+                    <button class="btn btn-primary btn-sm" type="button" id="btnSearchStudent"><i class="fa-solid fa-search"></i></button>
+                  </div>
+                  <form id="editStudentForm" class="d-none">
+                    <div class="row g-1 mb-1">
+                      <div class="col-6"><label class="form-label">Class</label><input type="text" id="editClass" class="form-control" required></div>
+                      <div class="col-6"><label class="form-label">Passcode</label><input type="text" id="editPasscode" class="form-control" required></div>
+                    </div>
+                    <div class="row g-1 mb-1">
+                      <div class="col-6"><label class="form-label">Student Name</label><input type="text" id="editName" class="form-control" required></div>
+                      <div class="col-6"><label class="form-label">Father Name</label><input type="text" id="editFatherName" class="form-control" required></div>
+                    </div>
+                    <div class="mb-2"><label class="form-label">School Name</label><input type="text" id="editSchool" class="form-control" required></div>
+                    <button type="submit" class="btn btn-success w-100 btn-sm mb-2" id="btnUpdateStudent">Update Profile</button>
+                  </form>
+
+                  <!-- Manage: Attendance & Test History with delete controls -->
+                  <div id="manageHistorySection" class="d-none mt-1">
+                    <hr class="my-2">
+
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span class="fw-bold text-dark" style="font-size: 11px;"><i class="fa-solid fa-calendar-check me-1 text-primary"></i> Attendance Records</span>
+                      <small class="text-muted" style="font-size: 9.5px;" id="manageAttCount">0 records</small>
+                    </div>
+                    <div id="manageAttendanceContainer" style="max-height: 180px; overflow-y: auto;" class="mb-2"></div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span class="fw-bold text-dark" style="font-size: 11px;"><i class="fa-solid fa-file-lines me-1 text-primary"></i> Test Series Records</span>
+                      <small class="text-muted" style="font-size: 9.5px;" id="manageTestCount">0 records</small>
+                    </div>
+                    <div id="manageTestsContainer" style="max-height: 260px; overflow-y: auto;" class="mb-2"></div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span class="fw-bold text-dark" style="font-size: 11px;"><i class="fa-solid fa-money-bill-wave me-1 text-primary"></i> Fee Records</span>
+                      <small class="fw-semibold" style="font-size: 9.5px;" id="manageFeeDueTotal">Total Due: Rs. 0</small>
+                    </div>
+                    <div id="manageFeesContainer" style="max-height: 220px; overflow-y: auto;"></div>
+                  </div>
+                </div>
+
+                <!-- Attendance -->
+                <div class="tab-pane fade" id="sub-attendance">
+                  <form id="attendanceForm">
+                    <div class="row g-1 mb-1">
+                      <div class="col-6"><label class="form-label">Student ID</label><input type="text" id="attRollNo" class="form-control" placeholder="101" required></div>
+                      <div class="col-6"><label class="form-label">Date</label><input type="date" id="attDate" class="form-control" required></div>
+                    </div>
+                    <div class="mb-2">
+                      <label class="form-label">Status</label>
+                      <select id="attStatus" class="form-select">
+                        <option value="Present">Present</option>
+                        <option value="Absent">Absent</option>
+                        <option value="Leave">Leave</option>
+                      </select>
+                    </div>
+                    <button type="submit" class="btn btn-custom w-100" id="btnSaveAttendance">Add Attendance Record</button>
+                  </form>
+                </div>
+
+                <!-- Marks -->
+                <div class="tab-pane fade" id="sub-marks">
+                  <form id="marksForm">
+                    <div class="row g-1 mb-1">
+                      <div class="col-6"><label class="form-label">Student ID</label><input type="text" id="marksRollNo" class="form-control" placeholder="101" required></div>
+                      <div class="col-6"><label class="form-label">Exam Title</label><input type="text" id="testName" class="form-control" placeholder="e.g. Test 1 / Midterm" required></div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mt-1 mb-1">
+                      <label class="form-label mb-0">Subjects (Min 1, Max 8)</label>
+                      <small class="text-muted" style="font-size: 10px;" id="subjectCounterText">1 / 8 Subjects</small>
+                    </div>
+
+                    <div id="subjectsContainer" style="max-height: 130px; overflow-y: auto;"></div>
+
+                    <div class="d-flex justify-content-between my-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3 py-0" style="font-size: 10px;" id="btnAddSubject">
+                        <i class="fa-solid fa-plus me-1"></i> Add Subject
+                      </button>
+                    </div>
+
+                    <button type="submit" class="btn btn-custom w-100 mt-1" id="btnSaveMarks">Save To Test Series</button>
+                  </form>
+                </div>
+
+                <!-- Fees -->
+                <div class="tab-pane fade" id="sub-fees">
+                  <form id="feesForm">
+                    <div class="row g-1 mb-1">
+                      <div class="col-6"><label class="form-label">Student ID</label><input type="text" id="feeRollNo" class="form-control" placeholder="101" required></div>
+                      <div class="col-6"><label class="form-label">Month</label><input type="month" id="feeMonth" class="form-control" required></div>
+                    </div>
+                    <div class="row g-1 mb-1">
+                      <div class="col-6"><label class="form-label">Total Fee (Rs.)</label><input type="number" id="feeTotal" class="form-control" placeholder="e.g. 3000" min="0" required></div>
+                      <div class="col-6"><label class="form-label">Paid Amount (Rs.)</label><input type="number" id="feePaid" class="form-control" placeholder="e.g. 3000" min="0" required></div>
+                    </div>
+                    <div class="mb-2">
+                      <label class="form-label">Submission Date</label>
+                      <input type="date" id="feeDate" class="form-control" required>
+                    </div>
+                    <div class="poetry-box py-2 px-3 mb-2" style="border-color:#c9932f;">
+                      <small class="fw-semibold" style="font-size: 10.5px;">Due will be calculated automatically: <span id="feeDuePreview">Rs. 0</span></small>
+                    </div>
+                    <button type="submit" class="btn btn-custom w-100" id="btnSaveFee">Save Fee Record</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PARENT SECTION -->
+          <div class="tab-pane fade" id="parent-section">
+            <div id="parentLoginForm">
+              <div class="mb-1">
+                <label class="form-label">Student ID</label>
+                <input type="text" id="parentRollNo" class="form-control" placeholder="e.g. 101">
+              </div>
+              <div class="mb-2">
+                <label class="form-label">Parent Password </label>
+                <div class="input-group">
+                  <input type="password" id="parentPass" class="form-control" placeholder="Enter passcode">
+                  <button class="btn btn-outline-secondary py-0 px-2" type="button" id="toggleParentPass">
+                    <i class="fa-solid fa-eye" id="togglePassIcon"></i>
+                  </button>
+                </div>
+              </div>
+              <button class="btn btn-custom w-100 mt-1" id="parentLoginBtn">View Profile &amp; Complete Reports</button>
+            </div>
+
+            <div id="parentDashboard" class="d-none">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="fw-bold text-primary" style="font-size: 11px;"><i class="fa-solid fa-id-card me-1"></i> Full Academic History</span>
+                <button class="btn btn-sm btn-link text-danger p-0 text-decoration-none" style="font-size: 10.5px;" id="parentLogoutBtn">Logout</button>
+              </div>
+
+              <div class="report-card">
+                <div class="mb-1">
+                  <h6 class="fw-bold text-capitalize mb-0 text-dark" style="font-size: 13px;" id="cardName">---</h6>
+                  <div class="text-muted" style="font-size: 10px;">
+                    Father: <span id="cardFather" class="fw-semibold text-dark">---</span> | Class: <span id="cardClass" class="fw-semibold text-dark">---</span>
+                  </div>
+                  <div class="text-muted" style="font-size: 10px;">
+                    Roll No: <span id="cardRoll" class="fw-semibold text-dark">---</span> | School: <span id="cardSchool" class="fw-semibold text-dark">---</span>
+                  </div>
+                </div>
+
+                <hr class="my-1">
+
+                <div class="d-flex justify-content-between align-items-center mb-1" style="font-size: 11px;">
+                  <span>Attendance: <strong id="cardAttendanceCount" class="text-primary">0 Present</strong></span>
+                  <button class="btn btn-outline-dark btn-sm rounded-pill py-0 px-2" style="font-size: 9.5px;" type="button" data-bs-toggle="collapse" data-bs-target="#attendanceCollapse">
+                    History <i class="fa-solid fa-chevron-down ms-1"></i>
+                  </button>
+                </div>
+
+                <div class="collapse mb-2" id="attendanceCollapse">
+                  <div class="card card-body p-2 bg-light" style="max-height: 100px; overflow-y: auto; font-size: 10px;" id="attendanceListContainer"></div>
+                </div>
+
+                <hr class="my-1">
+
+                <div class="d-flex justify-content-between align-items-center mb-1" style="font-size: 11px;">
+                  <span>Fee Status: <strong id="cardFeeDue" class="text-danger">Rs. 0 Due</strong></span>
+                  <button class="btn btn-outline-dark btn-sm rounded-pill py-0 px-2" style="font-size: 9.5px;" type="button" data-bs-toggle="collapse" data-bs-target="#feeCollapse">
+                    History <i class="fa-solid fa-chevron-down ms-1"></i>
+                  </button>
+                </div>
+
+                <div class="collapse mb-2" id="feeCollapse">
+                  <div id="parentFeesContainer" style="max-height: 180px; overflow-y: auto;"></div>
+                </div>
+
+                <hr class="my-1">
+
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="fw-bold text-dark" style="font-size: 11px;"><i class="fa-solid fa-list-check me-1"></i> Complete Test Series Records</span>
+                </div>
+
+                <div id="allTestsContainer" style="max-height: 200px; overflow-y: auto;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Firebase + Logic -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { getDatabase, ref, set, push, get, child, update, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAGoO6LPUsqdhytyA8PUpPeMLsvhLK9Fqw",
+    authDomain: "dream-coaching-center.firebaseapp.com",
+    databaseURL: "https://dream-coaching-center-default-rtdb.firebaseio.com",
+    projectId: "dream-coaching-center",
+    storageBucket: "dream-coaching-center.firebasestorage.app",
+    messagingSenderId: "163172415804",
+    appId: "1:163172415804:web:c4c8266585f88aac4d4639",
+    measurementId: "G-NC7SK6ZK62"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  document.getElementById("attDate").valueAsDate = new Date();
+  document.getElementById("feeDate").valueAsDate = new Date();
+  document.getElementById("feeMonth").value = new Date().toISOString().slice(0, 7);
+
+  const TEACHER_USER = "Admin";
+  const TEACHER_PASS = "dream#";
+
+  // VIEW SWITCHING
+  const welcomeScreen = document.getElementById("welcomeScreen");
+  const aboutPage = document.getElementById("aboutPage");
+  const coursesPage = document.getElementById("coursesPage");
+  const portalContainer = document.getElementById("portalContainer");
+
+  const navHome = document.getElementById("navHome");
+  const navAbout = document.getElementById("navAbout");
+  const navCourses = document.getElementById("navCourses");
+
+  function hideAllViews() {
+    welcomeScreen.classList.add("d-none");
+    aboutPage.classList.add("d-none");
+    coursesPage.classList.add("d-none");
+    portalContainer.classList.add("d-none");
+    navHome.classList.remove("active-nav");
+    navAbout.classList.remove("active-nav");
+    navCourses.classList.remove("active-nav");
+  }
+
+  function showHome() {
+    hideAllViews();
+    welcomeScreen.classList.remove("d-none");
+    navHome.classList.add("active-nav");
+  }
+
+  navHome.addEventListener("click", showHome);
+
+  navAbout.addEventListener("click", () => {
+    hideAllViews();
+    aboutPage.classList.remove("d-none");
+    navAbout.classList.add("active-nav");
+  });
+
+  navCourses.addEventListener("click", () => {
+    hideAllViews();
+    coursesPage.classList.remove("d-none");
+    navCourses.classList.add("active-nav");
+  });
+
+  document.querySelectorAll(".btnBackHome").forEach(btn => {
+    btn.addEventListener("click", showHome);
+  });
+
+  // PORTAL SWITCHING
+  const teacherTab = new bootstrap.Tab(document.getElementById("teacher-tab"));
+  const parentTab = new bootstrap.Tab(document.getElementById("parent-tab"));
+  const activePortalBadge = document.getElementById("activePortalBadge");
+
+  document.getElementById("btnSelectTeacher").addEventListener("click", () => {
+    hideAllViews();
+    portalContainer.classList.remove("d-none");
+    teacherTab.show();
+    activePortalBadge.textContent = "Teacher Portal";
+  });
+
+  document.getElementById("btnSelectParent").addEventListener("click", () => {
+    hideAllViews();
+    portalContainer.classList.remove("d-none");
+    parentTab.show();
+    activePortalBadge.textContent = "Parent Portal";
+  });
+
+  // TOGGLE PASS
+  const togglePassBtn = document.getElementById("toggleParentPass");
+  const parentPassInput = document.getElementById("parentPass");
+  const togglePassIcon = document.getElementById("togglePassIcon");
+
+  togglePassBtn.addEventListener("click", () => {
+    const isPassword = parentPassInput.getAttribute("type") === "password";
+    parentPassInput.setAttribute("type", isPassword ? "text" : "password");
+    togglePassIcon.classList.toggle("fa-eye", !isPassword);
+    togglePassIcon.classList.toggle("fa-eye-slash", isPassword);
+  });
+
+  // DYNAMIC SUBJECTS
+  const subjectsContainer = document.getElementById("subjectsContainer");
+  const btnAddSubject = document.getElementById("btnAddSubject");
+  const subjectCounterText = document.getElementById("subjectCounterText");
+  let subjectCount = 0;
+
+  function createSubjectRow(name = "", obtained = "", total = "100") {
+    if (subjectCount >= 8) return;
+    subjectCount++;
+    const row = document.createElement("div");
+    row.className = "subject-row";
+    row.innerHTML = `
+      <div class="row g-1 align-items-center">
+        <div class="col-5">
+          <input type="text" class="form-control form-control-sm sub-name" placeholder="Subject" value="${name}" required>
+        </div>
+        <div class="col-3">
+          <input type="number" class="form-control form-control-sm sub-obtained" placeholder="Marks" value="${obtained}" required>
+        </div>
+        <div class="col-3">
+          <input type="number" class="form-control form-control-sm sub-total" placeholder="Total" value="${total}" required>
+        </div>
+        <div class="col-1 text-center p-0">
+          ${subjectCount > 1 ? `<button type="button" class="btn btn-sm btn-link text-danger p-0 btn-remove-sub"><i class="fa-solid fa-times"></i></button>` : ''}
+        </div>
+      </div>
+    `;
+    subjectsContainer.appendChild(row);
+    updateSubjectCount();
+
+    const removeBtn = row.querySelector(".btn-remove-sub");
+    if (removeBtn) {
+      removeBtn.addEventListener("click", () => {
+        if (subjectCount > 1) {
+          row.remove();
+          subjectCount--;
+          updateSubjectCount();
+        }
+      });
+    }
+  }
+
+  function updateSubjectCount() {
+    subjectCounterText.textContent = `${subjectCount} / 8 Subjects`;
+    btnAddSubject.disabled = subjectCount >= 8;
+  }
+
+  function initDefaultSubjects() {
+    subjectsContainer.innerHTML = "";
+    subjectCount = 0;
+    createSubjectRow("Maths", "", "100");
+  }
+  initDefaultSubjects();
+
+  btnAddSubject.addEventListener("click", () => {
+    if (subjectCount < 8) {
+      createSubjectRow("", "", "100");
+    }
+  });
+
+  // FEES: live due preview
+  const feeTotalInput = document.getElementById("feeTotal");
+  const feePaidInput = document.getElementById("feePaid");
+  const feeDuePreview = document.getElementById("feeDuePreview");
+
+  function updateFeeDuePreview() {
+    const total = parseFloat(feeTotalInput.value) || 0;
+    const paid = parseFloat(feePaidInput.value) || 0;
+    const due = Math.max(total - paid, 0);
+    feeDuePreview.textContent = `Rs. ${due}`;
+  }
+  feeTotalInput.addEventListener("input", updateFeeDuePreview);
+  feePaidInput.addEventListener("input", updateFeeDuePreview);
+
+  // FEES: save record
+  document.getElementById("feesForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const roll = document.getElementById("feeRollNo").value.trim();
+    const month = document.getElementById("feeMonth").value;
+    const total = parseFloat(document.getElementById("feeTotal").value) || 0;
+    const paid = parseFloat(document.getElementById("feePaid").value) || 0;
+    const date = document.getElementById("feeDate").value;
+    const due = Math.max(total - paid, 0);
+    const btn = document.getElementById("btnSaveFee");
+
+    btn.disabled = true;
+    btn.textContent = "Saving...";
+
+    try {
+      const feeRef = ref(db, "students/" + roll + "/feeHistory");
+      await push(feeRef, {
+        month: month,
+        totalFee: total,
+        paidAmount: paid,
+        dueAmount: due,
+        date: date
+      });
+      alert(`Fee record for ${month || 'this month'} saved for Roll No: ${roll} (Due: Rs. ${due})`);
+      document.getElementById("feesForm").reset();
+      document.getElementById("feeDate").valueAsDate = new Date();
+      document.getElementById("feeMonth").value = new Date().toISOString().slice(0, 7);
+      updateFeeDuePreview();
+    } catch (err) {
+      alert("Error: " + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Save Fee Record";
+    }
+  });
+
+  // TEACHER LOGIN
+  document.getElementById("teacherLoginBtn").addEventListener("click", () => {
+    const u = document.getElementById("teacherUser").value;
+    const p = document.getElementById("teacherPass").value;
+    if (u === TEACHER_USER && p === TEACHER_PASS) {
+      document.getElementById("teacherLoginForm").classList.add("d-none");
+      document.getElementById("teacherDashboard").classList.remove("d-none");
+    } else {
+      alert("Invalid Credentials!");
+    }
+  });
+
+  document.getElementById("teacherLogoutBtn").addEventListener("click", () => {
+    document.getElementById("teacherDashboard").classList.add("d-none");
+    document.getElementById("teacherLoginForm").classList.remove("d-none");
+    document.getElementById("editStudentForm").classList.add("d-none");
+    document.getElementById("manageHistorySection").classList.add("d-none");
+    document.getElementById("searchRollNo").value = "";
+    currentEditRoll = "";
+  });
+
+  // ADD STUDENT
+  document.getElementById("addStudentForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const roll = document.getElementById("addRollNo").value.trim();
+    const studentClass = document.getElementById("addClass").value.trim();
+    const name = document.getElementById("addName").value.trim();
+    const father = document.getElementById("addFatherName").value.trim();
+    const school = document.getElementById("addSchool").value.trim();
+    const pass = document.getElementById("addPasscode").value.trim();
+    const btn = document.getElementById("btnSaveStudent");
+
+    btn.disabled = true;
+    btn.textContent = "Registering...";
+
+    try {
+      await set(ref(db, "students/" + roll + "/profile"), {
+        rollNo: roll,
+        className: studentClass,
+        name: name,
+        fatherName: father,
+        schoolName: school,
+        password: pass
+      });
+      alert(`Student ${name} Registered Successfully!`);
+      document.getElementById("addStudentForm").reset();
+    } catch (err) {
+      alert("Error: " + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Register Student";
+    }
+  });
+
+  // EDIT STUDENT
+  let currentEditRoll = "";
+  document.getElementById("btnSearchStudent").addEventListener("click", async () => {
+    const roll = document.getElementById("searchRollNo").value.trim();
+    if (!roll) {
+      alert("Please enter a Roll No!");
+      return;
+    }
+
+    try {
+      const snapshot = await get(child(ref(db), "students/" + roll + "/profile"));
+      if (snapshot.exists()) {
+        const profile = snapshot.val();
+        currentEditRoll = roll;
+        document.getElementById("editName").value = profile.name || "";
+        document.getElementById("editFatherName").value = profile.fatherName || "";
+        document.getElementById("editClass").value = profile.className || "";
+        document.getElementById("editSchool").value = profile.schoolName || "";
+        document.getElementById("editPasscode").value = profile.password || "";
+        document.getElementById("editStudentForm").classList.remove("d-none");
+        document.getElementById("manageHistorySection").classList.remove("d-none");
+        loadManageHistory(roll);
+      } else {
+        alert("Student record not found!");
+        document.getElementById("editStudentForm").classList.add("d-none");
+        document.getElementById("manageHistorySection").classList.add("d-none");
+      }
+    } catch (err) {
+      alert("Error: " + err.message);
+    }
+  });
+
+  // MANAGE TAB: load attendance + test history (with delete controls) for the searched student
+  async function loadManageHistory(roll) {
+    const attContainer = document.getElementById("manageAttendanceContainer");
+    const testContainer = document.getElementById("manageTestsContainer");
+    const attCount = document.getElementById("manageAttCount");
+    const testCount = document.getElementById("manageTestCount");
+
+    attContainer.innerHTML = `<div class="empty-note">Loading...</div>`;
+    testContainer.innerHTML = `<div class="empty-note">Loading...</div>`;
+
+    try {
+      const snapshot = await get(child(ref(db), "students/" + roll));
+      const studentData = snapshot.exists() ? snapshot.val() : {};
+
+      // Attendance
+      attContainer.innerHTML = "";
+      const attHistory = studentData.attendanceHistory || {};
+      const attKeys = Object.keys(attHistory).reverse();
+      attCount.textContent = `${attKeys.length} record${attKeys.length === 1 ? '' : 's'}`;
+
+      if (attKeys.length === 0) {
+        attContainer.innerHTML = `<div class="empty-note">No attendance records yet.</div>`;
+      } else {
+        attKeys.forEach(key => {
+          const item = attHistory[key];
+          const row = document.createElement("div");
+          row.className = "record-row";
+          row.innerHTML = `
+            <span>${item.date} &nbsp; <span class="badge ${item.status === 'Present' ? 'bg-success' : item.status === 'Absent' ? 'bg-danger' : 'bg-warning text-dark'}" style="font-size:9px;">${item.status}</span></span>
+            <button type="button" class="btn-delete-record" title="Delete this record"><i class="fa-solid fa-trash"></i></button>
+          `;
+          row.querySelector(".btn-delete-record").addEventListener("click", () => deleteAttendanceRecord(roll, key));
+          attContainer.appendChild(row);
+        });
+      }
+
+      // Test Series
+      testContainer.innerHTML = "";
+      const testHistory = studentData.testSeriesHistory || {};
+      const testKeys = Object.keys(testHistory).reverse();
+      testCount.textContent = `${testKeys.length} record${testKeys.length === 1 ? '' : 's'}`;
+
+      if (testKeys.length === 0) {
+        testContainer.innerHTML = `<div class="empty-note">No test series records yet.</div>`;
+      } else {
+        testKeys.forEach(key => {
+          const testItem = testHistory[key];
+          let grandObtained = 0, grandTotal = 0;
+          let tableRows = "";
+          (testItem.subjects || []).forEach(sub => {
+            grandObtained += sub.obtained;
+            grandTotal += sub.total;
+            tableRows += `<tr><td class="text-start">${sub.name}</td><td>${sub.obtained}</td><td>${sub.total}</td></tr>`;
+          });
+          const pct = grandTotal > 0 ? ((grandObtained / grandTotal) * 100).toFixed(1) : 0;
+
+          const card = document.createElement("div");
+          card.className = "manage-test-card";
+          card.innerHTML = `
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <strong class="text-primary" style="font-size: 11px;">${testItem.testName} <small class="text-muted">(${testItem.date || 'N/A'})</small></strong>
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-dark">${pct}%</span>
+                <button type="button" class="btn-delete-record" title="Delete this test"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            </div>
+            <table class="table table-sm table-bordered text-center mb-0" style="font-size: 9.5px;">
+              <thead class="table-light"><tr><th>Subject</th><th>Obtained</th><th>Total</th></tr></thead>
+              <tbody>${tableRows}</tbody>
+              <tfoot class="fw-bold"><tr><td>Total</td><td>${grandObtained}</td><td>${grandTotal}</td></tr></tfoot>
+            </table>
+          `;
+          card.querySelector(".btn-delete-record").addEventListener("click", () => deleteTestRecord(roll, key));
+          testContainer.appendChild(card);
+        });
+      }
+
+      // Fees
+      const feeContainer = document.getElementById("manageFeesContainer");
+      const feeDueTotalEl = document.getElementById("manageFeeDueTotal");
+      feeContainer.innerHTML = "";
+      const feeHistory = studentData.feeHistory || {};
+      const feeKeys = Object.keys(feeHistory).reverse();
+      let totalDue = 0;
+      Object.values(feeHistory).forEach(f => totalDue += (f.dueAmount || 0));
+      feeDueTotalEl.textContent = `Total Due: Rs. ${totalDue}`;
+      feeDueTotalEl.className = totalDue > 0 ? "fw-semibold text-danger" : "fw-semibold text-success";
+
+      if (feeKeys.length === 0) {
+        feeContainer.innerHTML = `<div class="empty-note">No fee records yet.</div>`;
+      } else {
+        feeKeys.forEach(key => {
+          const fee = feeHistory[key];
+          const isPaid = (fee.dueAmount || 0) <= 0;
+          const row = document.createElement("div");
+          row.className = "record-row";
+          row.innerHTML = `
+            <span>
+              <strong>${fee.month || 'N/A'}</strong> &nbsp;
+              <span class="badge ${isPaid ? 'bg-success' : 'bg-danger'}" style="font-size:9px;">${isPaid ? 'Paid' : 'Due Rs. ' + fee.dueAmount}</span>
+              <br><small class="text-muted">Paid Rs. ${fee.paidAmount} / Rs. ${fee.totalFee} &middot; ${fee.date || 'N/A'}</small>
+            </span>
+            <button type="button" class="btn-delete-record" title="Delete this fee record"><i class="fa-solid fa-trash"></i></button>
+          `;
+          row.querySelector(".btn-delete-record").addEventListener("click", () => deleteFeeRecord(roll, key));
+          feeContainer.appendChild(row);
+        });
+      }
+    } catch (err) {
+      attContainer.innerHTML = `<div class="empty-note text-danger">Error loading records.</div>`;
+      testContainer.innerHTML = "";
+    }
+  }
+
+  async function deleteAttendanceRecord(roll, key) {
+    if (!confirm("Delete this attendance record? This cannot be undone.")) return;
+    try {
+      await remove(ref(db, "students/" + roll + "/attendanceHistory/" + key));
+      loadManageHistory(roll);
+    } catch (err) {
+      alert("Error deleting record: " + err.message);
+    }
+  }
+
+  async function deleteTestRecord(roll, key) {
+    if (!confirm("Delete this test series record? This cannot be undone.")) return;
+    try {
+      await remove(ref(db, "students/" + roll + "/testSeriesHistory/" + key));
+      loadManageHistory(roll);
+    } catch (err) {
+      alert("Error deleting record: " + err.message);
+    }
+  }
+
+  async function deleteFeeRecord(roll, key) {
+    if (!confirm("Delete this fee record? This cannot be undone.")) return;
+    try {
+      await remove(ref(db, "students/" + roll + "/feeHistory/" + key));
+      loadManageHistory(roll);
+    } catch (err) {
+      alert("Error deleting record: " + err.message);
+    }
+  }
+
+  document.getElementById("editStudentForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!currentEditRoll) return;
+    const btn = document.getElementById("btnUpdateStudent");
+    btn.disabled = true;
+    btn.textContent = "Updating...";
+
+    try {
+      await update(ref(db, "students/" + currentEditRoll + "/profile"), {
+        name: document.getElementById("editName").value.trim(),
+        fatherName: document.getElementById("editFatherName").value.trim(),
+        className: document.getElementById("editClass").value.trim(),
+        schoolName: document.getElementById("editSchool").value.trim(),
+        password: document.getElementById("editPasscode").value.trim()
+      });
+      alert("Student Record Updated Successfully!");
+    } catch (err) {
+      alert("Error updating record: " + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Update Profile";
+    }
+  });
+
+  // ATTENDANCE
+  document.getElementById("attendanceForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const roll = document.getElementById("attRollNo").value.trim();
+    const date = document.getElementById("attDate").value;
+    const status = document.getElementById("attStatus").value;
+    const btn = document.getElementById("btnSaveAttendance");
+
+    btn.disabled = true;
+    btn.textContent = "Saving...";
+
+    try {
+      const attendanceRef = ref(db, "students/" + roll + "/attendanceHistory");
+      await push(attendanceRef, { date, status });
+      alert(`Attendance (${status}) saved to history for Roll No: ${roll}`);
+      document.getElementById("attRollNo").value = "";
+    } catch (err) {
+      alert("Error: " + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Add Attendance Record";
+    }
+  });
+
+  // MARKS
+  document.getElementById("marksForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const roll = document.getElementById("marksRollNo").value.trim();
+    const testName = document.getElementById("testName").value.trim();
+    const btn = document.getElementById("btnSaveMarks");
+
+    const rows = subjectsContainer.querySelectorAll(".subject-row");
+    const subjectsData = [];
+
+    rows.forEach(row => {
+      const sName = row.querySelector(".sub-name").value.trim();
+      const sObtained = parseFloat(row.querySelector(".sub-obtained").value) || 0;
+      const sTotal = parseFloat(row.querySelector(".sub-total").value) || 100;
+      if (sName) subjectsData.push({ name: sName, obtained: sObtained, total: sTotal });
+    });
+
+    if (subjectsData.length < 1) {
+      alert("Please enter marks for at least 1 subject.");
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Saving...";
+
+    try {
+      const testRef = ref(db, "students/" + roll + "/testSeriesHistory");
+      await push(testRef, {
+        testName: testName,
+        date: new Date().toLocaleDateString(),
+        subjects: subjectsData
+      });
+      alert(`Test (${testName}) saved to student history for Roll No: ${roll}`);
+      document.getElementById("marksForm").reset();
+      initDefaultSubjects();
+    } catch (err) {
+      alert("Error: " + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Save To Test Series";
+    }
+  });
+
+  // PARENT LOGIN
+  document.getElementById("parentLoginBtn").addEventListener("click", async () => {
+    const roll = document.getElementById("parentRollNo").value.trim();
+    const pass = document.getElementById("parentPass").value.trim();
+
+    if (!roll || !pass) {
+      alert("Enter Roll No and Passcode!");
+      return;
+    }
+
+    try {
+      const snapshot = await get(child(ref(db), "students/" + roll));
+
+      if (snapshot.exists()) {
+        const studentData = snapshot.val();
+        const profile = studentData.profile;
+
+        if (profile && profile.password === pass) {
+          document.getElementById("cardName").textContent = profile.name;
+          document.getElementById("cardFather").textContent = profile.fatherName;
+          document.getElementById("cardClass").textContent = profile.className;
+          document.getElementById("cardRoll").textContent = profile.rollNo;
+          document.getElementById("cardSchool").textContent = profile.schoolName;
+
+          // Attendance
+          const attContainer = document.getElementById("attendanceListContainer");
+          attContainer.innerHTML = "";
+          if (studentData.attendanceHistory) {
+            const attArray = Object.values(studentData.attendanceHistory).reverse();
+            let presents = 0;
+            attArray.forEach(item => {
+              if (item.status === "Present") presents++;
+              const div = document.createElement("div");
+              div.className = "d-flex justify-content-between border-bottom py-1";
+              div.innerHTML = `
+                <span>${item.date}</span>
+                <span class="badge ${item.status === 'Present' ? 'bg-success' : item.status === 'Absent' ? 'bg-danger' : 'bg-warning text-dark'}">${item.status}</span>
+              `;
+              attContainer.appendChild(div);
+            });
+            document.getElementById("cardAttendanceCount").textContent = `${presents} / ${attArray.length} Present`;
+          } else {
+            attContainer.innerHTML = `<span class="text-muted">No attendance recorded yet.</span>`;
+            document.getElementById("cardAttendanceCount").textContent = "0 Records";
+          }
+
+          // Test Series
+          const testsContainer = document.getElementById("allTestsContainer");
+          testsContainer.innerHTML = "";
+          if (studentData.testSeriesHistory) {
+            const testsArray = Object.values(studentData.testSeriesHistory).reverse();
+            testsArray.forEach(testItem => {
+              let grandObtained = 0, grandTotal = 0;
+              let tableRows = "";
+              testItem.subjects.forEach(sub => {
+                grandObtained += sub.obtained;
+                grandTotal += sub.total;
+                tableRows += `<tr><td class="text-start">${sub.name}</td><td>${sub.obtained}</td><td>${sub.total}</td></tr>`;
+              });
+              const pct = grandTotal > 0 ? ((grandObtained / grandTotal) * 100).toFixed(1) : 0;
+              const card = document.createElement("div");
+              card.className = "history-card";
+              card.innerHTML = `
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <strong class="text-primary" style="font-size: 11px;">${testItem.testName} <small class="text-muted">(${testItem.date || 'N/A'})</small></strong>
+                  <span class="badge bg-dark">${pct}%</span>
+                </div>
+                <table class="table table-sm table-bordered text-center mb-1" style="font-size: 9.5px;">
+                  <thead class="table-light"><tr><th>Subject</th><th>Obtained</th><th>Total</th></tr></thead>
+                  <tbody>${tableRows}</tbody>
+                  <tfoot class="fw-bold"><tr><td>Total</td><td>${grandObtained}</td><td>${grandTotal}</td></tr></tfoot>
+                </table>
+              `;
+              testsContainer.appendChild(card);
+            });
+          } else {
+            testsContainer.innerHTML = `<p class="text-muted text-center my-2" style="font-size: 11px;">No test series recorded yet.</p>`;
+          }
+
+          // Fees
+          const feesContainer = document.getElementById("parentFeesContainer");
+          const cardFeeDue = document.getElementById("cardFeeDue");
+          feesContainer.innerHTML = "";
+          if (studentData.feeHistory) {
+            const feesArray = Object.values(studentData.feeHistory).reverse();
+            let totalDue = 0;
+            feesArray.forEach(fee => {
+              totalDue += (fee.dueAmount || 0);
+              const isPaid = (fee.dueAmount || 0) <= 0;
+              const row = document.createElement("div");
+              row.className = "record-row";
+              row.innerHTML = `
+                <span>
+                  <strong>${fee.month || 'N/A'}</strong> &nbsp;
+                  <span class="badge ${isPaid ? 'bg-success' : 'bg-danger'}" style="font-size:9px;">${isPaid ? 'Paid' : 'Due Rs. ' + fee.dueAmount}</span>
+                  <br><small class="text-muted">Paid Rs. ${fee.paidAmount} / Rs. ${fee.totalFee} &middot; ${fee.date || 'N/A'}</small>
+                </span>
+              `;
+              feesContainer.appendChild(row);
+            });
+            cardFeeDue.textContent = `Rs. ${totalDue} Due`;
+            cardFeeDue.className = totalDue > 0 ? "text-danger" : "text-success";
+          } else {
+            feesContainer.innerHTML = `<div class="empty-note">No fee records yet.</div>`;
+            cardFeeDue.textContent = "Rs. 0 Due";
+            cardFeeDue.className = "text-success";
+          }
+
+          document.getElementById("parentLoginForm").classList.add("d-none");
+          document.getElementById("parentDashboard").classList.remove("d-none");
+        } else {
+          alert("Incorrect Passcode!");
+        }
+      } else {
+        alert("No student found with this Roll No!");
+      }
+    } catch (err) {
+      alert("Error: " + err.message);
+    }
+  });
+
+  document.getElementById("parentLogoutBtn").addEventListener("click", () => {
+    document.getElementById("parentDashboard").classList.add("d-none");
+    document.getElementById("parentLoginForm").classList.remove("d-none");
+  });
+</script>
+</body>
+</html>
